@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Premios de las entrevistas</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/ayto.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Atkinson+Hyperlegible:wght@400;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--verde:#0D3A28;--verde-2:#14503A;--rojo:#C8202F;--oro:#E8B847;--oro-claro:#F6E6BC;--crema:#FBF5E6;--papel:#FFFDF7;--tinta:#1B2620;--tinta-2:#55615A;--linea:#E8DDC2;
+  --f-serif:"Alfa Slab One",Rockwell,Georgia,serif;--f-disp:"Oswald","Arial Narrow",sans-serif;--f-body:"Atkinson Hyperlegible",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box;margin:0;min-width:0}
+body{background:var(--crema);color:var(--tinta);font:16px/1.5 var(--f-body);overflow-x:clip}
+header{background:var(--verde);color:var(--crema);border-bottom:4px solid var(--oro);padding:16px max(16px,env(safe-area-inset-left))}
+header .in{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header h1{font:400 clamp(22px,4vw,32px)/1.1 var(--f-serif)}
+header p{font:600 14px var(--f-disp);letter-spacing:.05em;text-transform:uppercase;color:var(--oro-claro)}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 60px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border-radius:999px;border:2px solid transparent;cursor:pointer;font:700 16px var(--f-disp);letter-spacing:.03em;text-transform:uppercase;text-decoration:none}
+.btn-red{background:var(--rojo);color:#fff}.btn-line{background:#fff;border-color:var(--verde);color:var(--verde)}.btn-ghost{background:transparent;border-color:rgba(251,245,230,.6);color:var(--crema)}
+input{min-height:48px;border:2px solid var(--linea);border-radius:12px;padding:10px 14px;font:16px var(--f-body);width:100%}
+input:focus{outline:none;border-color:var(--rojo)}
+:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+.login{max-width:420px;margin:40px auto;background:var(--papel);border-radius:20px;padding:26px;border-top:8px solid var(--rojo);box-shadow:0 20px 40px -24px rgba(0,0,0,.4);display:grid;gap:12px}
+.login h2{font:700 24px var(--f-disp);text-transform:uppercase;color:var(--verde)}
+.err{color:var(--rojo);font-weight:700;min-height:1.3em}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.kpi{background:var(--verde);color:var(--crema);border-radius:16px;padding:14px 16px}
+.kpi b{display:block;font:700 34px/1 var(--f-disp);color:var(--oro)}
+.kpi span{font-size:14px;color:#d6e4d9}
+.bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:14px}
+.bar h2{font:700 24px var(--f-disp);text-transform:uppercase;color:var(--verde)}
+.list{display:grid;gap:12px}
+.it{background:var(--papel);border:1px solid var(--linea);border-left:8px solid var(--rojo);border-radius:16px;padding:16px 18px;display:grid;grid-template-columns:44px minmax(0,1.3fr) minmax(0,1.2fr) auto;gap:14px;align-items:center}
+.it.done{border-left-color:#2e8a57;opacity:.8}
+.n{font:700 28px var(--f-disp);color:var(--rojo);text-align:center}
+.nm{font-weight:700;font-size:18px}
+.meta{font-size:14px;color:var(--tinta-2)}
+.pz{font:700 18px/1.15 var(--f-disp);text-transform:uppercase;color:var(--verde)}
+.ct{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.ct a{font-weight:700;color:var(--rojo);text-decoration:none;border:1.5px solid var(--linea);border-radius:999px;padding:4px 12px;font-size:14px}
+.chk{display:grid;gap:6px;font-size:14px}
+.chk label{display:flex;gap:8px;align-items:center;cursor:pointer;white-space:nowrap}
+.chk input{width:22px;height:22px;min-height:0;accent-color:#2e8a57}
+.del{background:none;border:0;color:var(--tinta-2);text-decoration:underline;cursor:pointer;font-size:13px;padding:0;text-align:left}
+.empty{background:var(--papel);border:2px dashed var(--linea);border-radius:16px;padding:30px;text-align:center;color:var(--tinta-2)}
+.danger{margin-top:36px;padding:18px;border-radius:16px;border:1px solid #f0c9cc;background:#fbebeb}
+.danger summary{cursor:pointer;font-weight:700;color:var(--rojo)}
+.danger .row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}.danger input{max-width:260px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--verde);color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;z-index:9}
+@media(max-width:820px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.it{grid-template-columns:36px minmax(0,1fr)}.it>.pzb,.it>.chk{grid-column:2}}
+</style>
+</head>
+<body>
+<header><div class="in"><div><p>Tu entrevista tiene premio navideño</p><h1>Premios de las entrevistas</h1></div><button class="btn btn-ghost" id="out" hidden type="button">Cerrar sesión</button></div></header>
+<main id="app">
+  <form class="login" id="login">
+    <h2>Acceso de administración</h2>
+    <label for="pw">Contraseña</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <p class="err" id="lerr" role="alert"></p>
+    <button class="btn btn-red" type="submit">Entrar</button>
+  </form>
+</main>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let pw = ''; try { pw = sessionStorage.getItem('ruleta-admin') || ''; } catch {}
+let data = null;
+const api = body => fetch('/api/admin', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ password: pw, ...body }) }).then(r => r.json()).catch(() => ({ ok: false, error: 'Sin conexión. Inténtalo de nuevo.' }));
+function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; d.setAttribute('role', 'status'); document.body.append(d); setTimeout(() => d.remove(), 2400); }
+
+async function go(body = {}) {
+  const r = await api(body);
+  if (!r.ok) { if (r.error === 'Contraseña incorrecta') { pw = ''; try { sessionStorage.removeItem('ruleta-admin'); } catch {} location.reload(); } else toast(r.error); return; }
+  data = r; render();
+}
+$('#login')?.addEventListener('submit', async e => {
+  e.preventDefault(); pw = $('#pw').value;
+  const r = await api({});
+  if (!r.ok) { $('#lerr').textContent = r.error === 'Contraseña incorrecta' ? 'Contraseña incorrecta. Revísala e inténtalo de nuevo.' : r.error; return; }
+  try { sessionStorage.setItem('ruleta-admin', pw); } catch {}
+  data = r; render();
+});
+$('#out').addEventListener('click', () => { try { sessionStorage.removeItem('ruleta-admin'); } catch {} location.reload(); });
+
+const fecha = iso => new Date(iso).toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+function render() {
+  $('#out').hidden = false;
+  const lbl = Object.fromEntries(data.premios.map(p => [p.id, p.label]));
+  const tel = t => String(t).replace(/[^\d+]/g, '');
+  $('#app').innerHTML = `
+  <section class="kpis">
+    <div class="kpi"><b>${data.jugadas}/${data.plazas}</b><span>entrevistas con premio</span></div>
+    ${data.stock.map(p => `<div class="kpi"><b>${p.total - p.quedan}/${p.total}</b><span>${esc(p.label)} repartidos</span></div>`).join('')}
+  </section>
+  <div class="bar"><h2>Personas premiadas</h2><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-line" id="reload" type="button">Actualizar</button><button class="btn btn-red" id="csv" type="button">Descargar lista (CSV)</button></div></div>
+  <div class="list">${data.lista.length ? data.lista.slice().reverse().map(j => `
+    <article class="it ${j.entregado ? 'done' : ''}">
+      <div class="n">${j.n}</div>
+      <div><div class="nm">${esc(j.nombre)} ${esc(j.apellidos)}</div><div class="meta">${fecha(j.fecha)}</div>
+        <div class="ct"><a href="tel:${esc(tel(j.telefono))}">${esc(j.telefono)}</a><a href="mailto:${esc(j.email)}">${esc(j.email)}</a><a href="https://wa.me/${esc(tel(j.telefono).replace(/^\+/, '').replace(/^(?=[67]\d{8}$)/, '34'))}" target="_blank" rel="noopener">WhatsApp</a></div></div>
+      <div class="pzb"><div class="pz">${esc(lbl[j.premio] || j.premio)}</div></div>
+      <div class="chk">
+        <label><input type="checkbox" data-id="${j.id}" data-campo="contactado" ${j.contactado ? 'checked' : ''}> Contactado</label>
+        <label><input type="checkbox" data-id="${j.id}" data-campo="entregado" ${j.entregado ? 'checked' : ''}> Entregado</label>
+        <button class="del" type="button" data-del="${j.id}">Borrar registro</button>
+      </div>
+    </article>`).join('') : '<p class="empty">Todavía no ha girado nadie la ruleta. Aquí aparecerán las personas entrevistadas con su premio.</p>'}</div>
+  <details class="danger"><summary>Empezar de cero (borra todos los registros)</summary>
+    <p style="margin-top:8px">Úsalo solo después de hacer pruebas. Escribe REINICIAR y pulsa el botón.</p>
+    <div class="row"><input id="conf" aria-label="Escribe REINICIAR"><button class="btn btn-red" id="reset" type="button">Borrar todo</button></div>
+  </details>`;
+  $('#reload').onclick = () => go();
+  $('#csv').onclick = () => {
+    const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const rows = [['N.º', 'Fecha', 'Nombre', 'Apellidos', 'Teléfono', 'Correo', 'Premio', 'Contactado', 'Entregado'], ...data.lista.map(j => [j.n, fecha(j.fecha), j.nombre, j.apellidos, j.telefono, j.email, lbl[j.premio], j.contactado ? 'Sí' : 'No', j.entregado ? 'Sí' : 'No'])];
+    const blob = new Blob(['\uFEFF' + rows.map(r => r.map(q).join(';')).join('\n')], { type: 'text/csv' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'premios-entrevistas-navidad.csv'; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  };
+  document.querySelectorAll('[data-campo]').forEach(c => c.onchange = () => go({ accion: 'marcar', id: c.dataset.id, campo: c.dataset.campo, valor: c.checked }).then(() => toast('Guardado')));
+  document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
+    if (b.dataset.armed) { go({ accion: 'borrar', id: b.dataset.del }).then(() => toast('Registro borrado; su premio vuelve a la ruleta')); }
+    else { b.dataset.armed = '1'; b.textContent = 'Pulsa otra vez para borrar'; setTimeout(() => { if (b.isConnected) { delete b.dataset.armed; b.textContent = 'Borrar registro'; } }, 4000); }
+  });
+  $('#reset').onclick = () => go({ accion: 'reiniciar', confirmar: $('#conf').value.trim() }).then(() => toast('Listo'));
+}
+if (pw) go();
+}
+</script>
+</body>
+</html>

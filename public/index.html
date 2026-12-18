@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu entrevista tiene premio navideño</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0D3A28">
+<link rel="icon" href="img/ayto.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Atkinson+Hyperlegible:wght@400;700&family=Kaushan+Script&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Misma identidad que la web de la 5K de Navidad: verde abeto, rojo, oro y crema */
+:root{--verde:#0D3A28;--verde-2:#14503A;--verde-osc:#08261A;--rojo:#C8202F;--rojo-osc:#8E1420;--oro:#E8B847;--oro-claro:#F6E6BC;--crema:#FBF5E6;--tinta:#1B2620;--tinta-2:#55615A;--linea:#E8DDC2;
+  --f-serif:"Alfa Slab One",Rockwell,Georgia,serif;--f-disp:"Oswald","Arial Narrow",sans-serif;--f-body:"Atkinson Hyperlegible",system-ui,sans-serif;--f-script:"Kaushan Script","Brush Script MT",cursive;color-scheme:dark}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100dvh;font:17px/1.5 var(--f-body);color:var(--crema);overflow-x:clip;-webkit-tap-highlight-color:transparent;
+  background:radial-gradient(900px 600px at 85% -10%,#1d6247,transparent 60%),radial-gradient(700px 500px at -10% 110%,#0a301f,transparent 70%),var(--verde)}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="wrap">
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:3px solid var(--oro)}
+.top .logos{display:flex;gap:10px;align-items:center}
+.top img{height:44px;width:auto;background:#fff;border-radius:10px;padding:4px}
+.top p{font:600 15px/1.2 var(--f-disp);letter-spacing:.04em;text-transform:uppercase;color:var(--oro-claro);text-align:right}
+.hero{text-align:center;padding:26px 0 8px}
+.hero h1{font:400 clamp(34px,6.4vw,68px)/1 var(--f-serif);text-transform:uppercase;text-wrap:balance;text-shadow:0 5px 0 var(--verde-osc),0 10px 24px rgba(0,0,0,.35)}
+.hero h1 b{display:block;font-weight:400;color:var(--rojo);-webkit-text-stroke:3px var(--oro);paint-order:stroke fill;font-size:1.12em;margin-top:4px;text-shadow:0 6px 0 #5E0B13}
+.ribbon{display:inline-block;margin-top:16px;padding:10px 34px 14px;transform:rotate(-2deg);font:400 clamp(26px,4vw,40px)/1.1 var(--f-script);
+  background:linear-gradient(180deg,#d92a39,var(--rojo) 55%,var(--rojo-osc));clip-path:polygon(0 0,100% 0,calc(100% - 18px) 50%,100% 100%,0 100%,18px 50%);box-shadow:0 10px 20px -8px rgba(0,0,0,.5)}
+.stock{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px 0 4px}
+.stock span{font:600 15px/1 var(--f-disp);letter-spacing:.03em;text-transform:uppercase;padding:9px 14px;border-radius:999px;background:rgba(251,245,230,.08);border:1.5px solid rgba(232,184,71,.45)}
+.stock span b{color:var(--oro);margin-right:5px}
+.stock .tot{background:var(--oro);color:var(--verde-osc);border-color:var(--oro)}
+.stock .tot b{color:var(--rojo-osc)}
+</style>
+<header class="top">
+  <div class="logos"><img src="img/concejalia.webp" alt="Concejalía de Deportes"><img src="img/ayto.webp" alt="Ayuntamiento de San Miguel de Salinas"></div>
+  <p>5K Carrera / 2,5K Marcha de Navidad<br>San Miguel de Salinas 2026</p>
+</header>
+<section class="hero">
+  <h1>Tu entrevista tiene <b>premio navideño</b></h1>
+  <p class="ribbon">¡Papá Noel se adelanta!</p>
+  <div class="stock" id="stock" aria-live="polite"></div>
+</section>
+
+<style>
+.game{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:32px;align-items:center;margin-top:18px}
+.card{background:var(--crema);color:var(--tinta);border-radius:22px;padding:26px 24px;box-shadow:0 30px 60px -28px rgba(0,0,0,.7);border-top:10px solid var(--rojo)}
+.card h2{font:700 26px/1.1 var(--f-disp);text-transform:uppercase;color:var(--verde);margin-bottom:4px}
+.card .hint{color:var(--tinta-2);font-size:15px;margin-bottom:16px}
+.f{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:grid;gap:5px;font-weight:700;font-size:15px}
+input[type=text],input[type=email],input[type=tel],input[type=password]{width:100%;min-height:50px;border:2px solid var(--linea);border-radius:12px;padding:10px 14px;font:16px var(--f-body);background:#fff;color:var(--tinta)}
+input:focus{outline:none;border-color:var(--rojo);box-shadow:0 0 0 3px rgba(200,32,47,.18)}
+.ok{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--tinta-2);line-height:1.4}
+.ok input{width:24px;height:24px;flex:none;accent-color:var(--rojo);margin-top:1px}
+.err{min-height:1.4em;color:var(--rojo);font-weight:700;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:12px 28px;border:0;border-radius:999px;cursor:pointer;font:700 20px/1 var(--f-disp);letter-spacing:.04em;text-transform:uppercase;transition:transform .15s,filter .15s}
+.btn:active{transform:scale(.98)}
+.btn-gold{background:var(--oro);color:var(--verde-osc);box-shadow:0 10px 24px -10px rgba(232,184,71,.8)}
+.btn-gold:hover{filter:brightness(1.06)}
+.btn-red{background:var(--rojo);color:#fff}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-block{width:100%}
+.wheelbox{display:grid;justify-items:center;gap:18px}
+.wheel{position:relative;width:min(100%,520px);aspect-ratio:1}
+.wheel>svg:not(.pointer){width:100%;height:100%;display:block;filter:drop-shadow(0 26px 40px rgba(0,0,0,.55))}
+#rot{transform-origin:260px 260px;transition:transform 6s cubic-bezier(.12,.68,.12,1)}
+.wheel .pointer{position:absolute;left:50%;top:-16px;transform:translateX(-50%);width:13%;height:auto;aspect-ratio:62/74;z-index:2;filter:drop-shadow(0 6px 6px rgba(0,0,0,.45))}
+.hub{position:absolute;inset:39%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff3c4,var(--oro) 45%,#a8781f);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.4),inset 0 -4px 8px rgba(0,0,0,.2)}
+.hub svg{width:56%;height:56%;filter:none}
+@media (max-width:820px){.game{grid-template-columns:1fr}.wheel{width:min(100%,430px)}}
+@media (max-width:420px){.row{grid-template-columns:1fr}}
+</style>
+<main class="game">
+  <form class="card" id="form" novalidate>
+    <h2>Datos de la persona entrevistada</h2>
+    <p class="hint">Rellénalos y pulsa «Girar la ruleta». Le avisaremos para entregarle su premio.</p>
+    <div class="f">
+      <div class="row">
+        <label>Nombre<input type="text" id="nombre" autocomplete="off" required></label>
+        <label>Apellidos<input type="text" id="apellidos" autocomplete="off" required></label>
+      </div>
+      <label>Teléfono<input type="tel" id="telefono" inputmode="tel" autocomplete="off" required></label>
+      <label>Correo electrónico<input type="email" id="email" inputmode="email" autocomplete="off" required></label>
+      <label class="ok"><input type="checkbox" id="acepta"><span>Acepto que la Concejalía de Deportes del Ayuntamiento de San Miguel de Salinas use estos datos solo para contactar conmigo y entregarme el premio.</span></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn btn-gold btn-block" id="spin" type="submit">Girar la ruleta</button>
+    </div>
+  </form>
+
+  <div class="wheelbox">
+    <div class="wheel">
+      <svg class="pointer" viewBox="0 0 62 74" aria-hidden="true"><path d="M31 74 6 30a26 26 0 1 1 50 0z" fill="#C8202F" stroke="#E8B847" stroke-width="4"/><path d="M31 10l3.6 8 8.4.7-6.4 5.5 2 8.3L31 28l-7.6 4.5 2-8.3-6.4-5.5 8.4-.7z" fill="#F6E6BC"/></svg>
+      <svg viewBox="0 0 520 520" role="img" aria-label="Ruleta de premios: gorro de Navidad, cheques Sporttia de 10 y 20 euros y revisiones de coche G-Motion">
+        <circle cx="260" cy="260" r="256" fill="#E8B847"/>
+        <circle cx="260" cy="260" r="244" fill="#08261A"/>
+        <g id="rot"></g>
+        <g id="bulbs"></g>
+      </svg>
+      <div class="hub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17c1-6 4-11 9-12 2.5-.5 4.5 1 4 3.5-.4 2-2.6 2-2.6 2" fill="#C8202F" stroke="#8E1420" stroke-width=".8"/><rect x="3.5" y="16.5" width="15" height="3.5" rx="1.75" fill="#FBF5E6"/><circle cx="16.4" cy="11" r="1.9" fill="#FBF5E6"/></svg></div>
+    </div>
+  </div>
+</main>
+
+<style>
+.foot{text-align:center;color:#b9cdbf;font-size:14px;margin-top:34px}
+.foot img{height:30px;width:auto;background:#fff;border-radius:6px;padding:3px 6px;vertical-align:middle;margin-left:6px}
+dialog{margin:auto;border:0;padding:0;background:transparent;max-width:min(560px,calc(100vw - 32px));width:100%;color:var(--tinta)}
+dialog::backdrop{background:rgba(5,15,10,.78);backdrop-filter:blur(3px)}
+.modal{background:var(--crema);border-radius:26px;padding:30px 26px;text-align:center;border:6px solid var(--oro);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.modal h3{font:400 clamp(30px,6vw,44px)/1.05 var(--f-serif);color:var(--rojo)}
+.modal .prize{font:700 clamp(28px,6vw,40px)/1.1 var(--f-disp);text-transform:uppercase;color:var(--verde);margin:14px 0 8px}
+.modal .prize-ico{width:120px;height:120px;margin:12px auto 0;border-radius:50%;display:grid;place-items:center;background:var(--verde);border:5px solid var(--oro)}
+.modal .prize-ico svg{width:66px;height:66px}
+.modal p{color:var(--tinta-2);margin-bottom:18px}
+.modal .script{font:400 26px var(--f-script);color:var(--rojo);margin:6px 0 16px}
+dialog[open] .modal{animation:popIn .6s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes popIn{from{opacity:0;transform:scale(.7)}}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999}
+</style>
+<footer class="foot">Revisiones de coche por cortesía de <img src="img/gmotion.webp" alt="G-Motion auto-repair"> · Cheques canjeables en Sporttia</footer>
+</div>
+
+<dialog id="dlg-code" aria-labelledby="code-t">
+  <form class="modal" id="code-form" method="dialog" novalidate>
+    <h3 id="code-t">Código de entrevista</h3>
+    <p style="margin-top:10px">Escribe el código que te ha dado la Concejalía. Se queda guardado en este móvil.</p>
+    <input type="password" id="code" autocomplete="off" aria-label="Código de entrevista" style="text-align:center;font-size:20px;margin-bottom:10px">
+    <p class="err" id="code-err" role="alert"></p>
+    <button class="btn btn-red btn-block" type="submit">Entrar</button>
+  </form>
+</dialog>
+
+<dialog id="dlg-win" aria-labelledby="win-t">
+  <div class="modal">
+    <h3 id="win-t">¡Enhorabuena!</h3>
+    <div class="prize-ico" id="win-ico" aria-hidden="true"></div>
+    <p class="prize" id="win-prize"></p>
+    <p class="script" id="win-name"></p>
+    <p>Te llamaremos o te escribiremos para entregarte el premio. ¡Gracias por tu entrevista y feliz Navidad!</p>
+    <button class="btn btn-gold btn-block" id="next" type="button">Siguiente entrevista</button>
+  </div>
+</dialog>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ICONS = {
+  gorro: '<svg viewBox="0 0 24 24"><path d="M5 17c1-6 4-11 9-12 2.5-.5 4.5 1 4 3.5-.4 2-2.6 2-2.6 2" fill="#C8202F"/><rect x="3.5" y="16.5" width="15" height="3.5" rx="1.75" fill="#FBF5E6"/><circle cx="16.4" cy="11" r="1.9" fill="#FBF5E6"/></svg>',
+  s10: '<svg viewBox="0 0 24 24" fill="none" stroke="#E8B847" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M2.5 10h19M6 14.5h4"/></svg>',
+  s20: '<svg viewBox="0 0 24 24" fill="none" stroke="#E8B847" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M2.5 10h19M6 14.5h4M14 14.5h4"/></svg>',
+  gmotion: '<svg viewBox="0 0 24 24" fill="none" stroke="#E8B847" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l1.6-4.6A2 2 0 0 1 8.5 9h7a2 2 0 0 1 1.9 1.4L19 15"/><rect x="3" y="15" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="19.5" r="1.5"/><circle cx="16.5" cy="19.5" r="1.5"/></svg>'
+};
+// 8 sectores de la ruleta: el premio lo decide el servidor y la ruleta se detiene en un sector de ese premio
+const SEG = [
+  { id: 'gorro', l1: 'Gorro', l2: 'de Navidad', bg: '#C8202F', fg: '#FBF5E6' },
+  { id: 's10', l1: 'Sporttia', l2: '10 €', bg: '#14503A', fg: '#F6E6BC' },
+  { id: 'gmotion', l1: 'Revisión', l2: 'G-Motion', bg: '#FBF5E6', fg: '#0D3A28' },
+  { id: 'gorro', l1: 'Gorro', l2: 'de Navidad', bg: '#C8202F', fg: '#FBF5E6' },
+  { id: 's20', l1: 'Sporttia', l2: '20 €', bg: '#E8B847', fg: '#08261A' },
+  { id: 'gmotion', l1: 'Revisión', l2: 'G-Motion', bg: '#FBF5E6', fg: '#0D3A28' },
+  { id: 'gorro', l1: 'Gorro', l2: 'de Navidad', bg: '#C8202F', fg: '#FBF5E6' },
+  { id: 's10', l1: 'Sporttia', l2: '10 €', bg: '#14503A', fg: '#F6E6BC' },
+];
+const N = SEG.length, A = 360 / N, C = 260, R = 240;
+const pt = (deg, r) => { const a = (deg - 90) * Math.PI / 180; return [C + r * Math.cos(a), C + r * Math.sin(a)]; };
+const rot = $('#rot');
+rot.innerHTML = SEG.map((s, i) => {
+  const a0 = i * A, a1 = a0 + A, [x0, y0] = pt(a0, R), [x1, y1] = pt(a1, R), mid = a0 + A / 2;
+  return `<path d="M${C} ${C}L${x0.toFixed(1)} ${y0.toFixed(1)}A${R} ${R} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}Z" fill="${s.bg}" stroke="#E8B847" stroke-width="3"/>
+  <g transform="rotate(${mid} ${C} ${C})" fill="${s.fg}" text-anchor="middle" font-family="Oswald, Arial Narrow, sans-serif" font-weight="700" style="text-transform:uppercase">
+    <text x="${C}" y="${C - 186}" font-size="26" letter-spacing="1">${s.l1.toUpperCase()}</text>
+    <text x="${C}" y="${C - 157}" font-size="${s.l2.length > 6 ? 20 : 30}">${s.l2.toUpperCase()}</text>
+  </g>`;
+}).join('');
+$('#bulbs').innerHTML = Array.from({ length: 24 }, (_, i) => { const [x, y] = pt(i * 15, 250); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="${i % 2 ? '#FBF5E6' : '#F6E6BC'}" class="bulb"/>`; }).join('');
+
+// Estado de premios y entrevistas
+async function estado() {
+  try {
+    const r = await fetch('/api/estado', { cache: 'no-store' }); const d = await r.json(); if (!d.ok) return;
+    const libres = d.plazas - d.jugadas;
+    $('#stock').innerHTML = `<span class="tot"><b>${d.jugadas}</b>de ${d.plazas} entrevistas</span>` +
+      d.stock.map(p => `<span><b>${p.quedan}</b>${p.label}</span>`).join('');
+    if (libres <= 0) { $('#spin').disabled = true; $('#spin').textContent = 'Premios repartidos'; }
+  } catch { /* sin conexión: se reintenta al girar */ }
+}
+estado();
+
+// Código de la entrevistadora, guardado en este dispositivo
+const getCode = () => { try { return localStorage.getItem('ruleta-codigo') || ''; } catch { return ''; } };
+const setCode = v => { try { localStorage.setItem('ruleta-codigo', v); } catch {} };
+let codigo = getCode();
+const dlgCode = $('#dlg-code');
+if (!codigo) dlgCode.showModal();
+$('#code-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const v = $('#code').value.trim();
+  const r = await fetch('/api/acceso', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ codigo: v }) }).then(r => r.json()).catch(() => ({ ok: false, error: 'Sin conexión. Inténtalo de nuevo.' }));
+  if (r.ok) { codigo = v; setCode(v); dlgCode.close(); $('#nombre').focus(); } else $('#code-err').textContent = r.error || 'Código incorrecto';
+});
+dlgCode.addEventListener('cancel', e => e.preventDefault());
+
+// Giro
+let angle = 0, spinning = false;
+function spinTo(premioId) {
+  const opts = SEG.map((s, i) => s.id === premioId ? i : -1).filter(i => i >= 0);
+  const k = opts[Math.floor(Math.random() * opts.length)];
+  const jitter = (Math.random() - .5) * A * .6;
+  const target = 360 - (k * A + A / 2) + jitter;           // ese sector queda bajo la estrella
+  const base = angle - (angle % 360);
+  angle = base + 360 * (reduce ? 1 : 7) + ((target % 360) + 360) % 360;
+  rot.style.transition = reduce ? 'none' : '';
+  rot.style.transform = `rotate(${angle}deg)`;
+  return new Promise(res => setTimeout(res, reduce ? 50 : 6100));
+}
+$('#form').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (spinning) return;
+  const err = $('#err'); err.textContent = '';
+  if (!codigo) { dlgCode.showModal(); return; }
+  const data = { codigo, nombre: $('#nombre').value, apellidos: $('#apellidos').value, telefono: $('#telefono').value, email: $('#email').value, acepta: $('#acepta').checked };
+  if (!data.nombre.trim() || !data.apellidos.trim()) { err.textContent = 'Escribe el nombre y los apellidos.'; return; }
+  if ((data.telefono.match(/\d/g) || []).length < 9) { err.textContent = 'El teléfono necesita al menos 9 cifras.'; return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email.trim())) { err.textContent = 'El correo no parece correcto. Revísalo.'; return; }
+  if (!data.acepta) { err.textContent = 'Marca la casilla de uso de datos para poder avisar del premio.'; return; }
+  spinning = true; const btn = $('#spin'); btn.disabled = true; btn.textContent = 'Girando…';
+  if (matchMedia('(max-width: 820px)').matches) $('.wheel').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  let r;
+  try { r = await fetch('/api/girar', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) }).then(r => r.json()); }
+  catch { r = { ok: false, error: 'Sin conexión. Revisa internet e inténtalo de nuevo.' }; }
+  if (!r.ok) {
+    err.textContent = r.error; spinning = false; btn.disabled = false; btn.textContent = 'Girar la ruleta';
+    if (/código/i.test(r.error)) { codigo = ''; setCode(''); dlgCode.showModal(); }
+    estado(); return;
+  }
+  await spinTo(r.premio.id);
+  $('#win-prize').textContent = r.premio.label;
+  $('#win-ico').innerHTML = ICONS[r.premio.id] || '';
+  $('#win-name').textContent = `${data.nombre.trim()}, ¡Papá Noel se ha adelantado!`;
+  $('#dlg-win').showModal(); confetti();
+  estado();
+});
+$('#next').addEventListener('click', () => {
+  $('#dlg-win').close(); $('#form').reset(); spinning = false;
+  const btn = $('#spin'); btn.disabled = false; btn.textContent = 'Girar la ruleta'; estado(); $('#nombre').focus();
+});
+
+// Nieve
+const sc = $('#snow'), sx = sc.getContext('2d'); let flakes = [];
+function sizeSnow() { const d = Math.min(devicePixelRatio || 1, 2); sc.width = innerWidth * d; sc.height = innerHeight * d; sx.setTransform(d, 0, 0, d, 0, 0);
+  flakes = Array.from({ length: Math.round(Math.min(90, innerWidth * innerHeight / 12000)) }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: Math.random() * 2.2 + .6, v: Math.random() * .5 + .25, p: Math.random() * 6, o: Math.random() * .5 + .3, g: Math.random() < .25 })); }
+function snow() { sx.clearRect(0, 0, innerWidth, innerHeight);
+  for (const f of flakes) { f.y += f.v; f.p += .01; f.x += Math.sin(f.p) * .3; if (f.y > innerHeight + 4) { f.y = -4; f.x = Math.random() * innerWidth; }
+    sx.globalAlpha = f.o; sx.fillStyle = f.g ? '#E8B847' : '#fff'; sx.beginPath(); sx.arc(f.x, f.y, f.r, 0, 6.283); sx.fill(); }
+  requestAnimationFrame(snow); }
+if (!reduce) { sizeSnow(); addEventListener('resize', sizeSnow); snow(); }
+
+// Confeti al ganar
+function confetti() {
+  if (reduce) return;
+  const c = $('#confetti'), x = c.getContext('2d'), d = Math.min(devicePixelRatio || 1, 2);
+  c.width = innerWidth * d; c.height = innerHeight * d; x.setTransform(d, 0, 0, d, 0, 0);
+  const cols = ['#C8202F', '#E8B847', '#FBF5E6', '#14503A', '#F6E6BC'];
+  const ps = Array.from({ length: 160 }, () => ({ x: innerWidth / 2, y: innerHeight * .35, vx: (Math.random() - .5) * 14, vy: Math.random() * -12 - 4, s: Math.random() * 7 + 4, r: Math.random() * 6, vr: (Math.random() - .5) * .3, c: cols[Math.floor(Math.random() * cols.length)] }));
+  let f = 0;
+  (function tick() { x.clearRect(0, 0, innerWidth, innerHeight);
+    for (const p of ps) { p.vy += .32; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore(); }
+    if (++f < 170) requestAnimationFrame(tick); else x.clearRect(0, 0, innerWidth, innerHeight); })();
+}
+}
+</script>
+</body>
+</html>
